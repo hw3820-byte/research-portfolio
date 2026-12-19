@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#e2eadc"/>
+<path d="M0 80L800 323M0 350L800 84M176 0L246 450M650 0L579 450M0 195L800 370M0 420L800 134" stroke="#fff" stroke-width="9"/>
+<path d="M316 -20Q540 128 393 230T472 480" fill="none" stroke="#8bbfcc" stroke-width="66"/>
+<path d="M135 240H665" stroke="#164638" stroke-width="5" stroke-dasharray="10 9"/>
+<circle cx="135" cy="240" r="17" fill="#164638"/><circle cx="665" cy="240" r="17" fill="#164638"/>
+<circle cx="390" cy="240" r="30" fill="#ab4024"/><path d="M372 240h36" stroke="white" stroke-width="8"/>
+<g font-family="Arial" font-size="26" fill="#123e32" text-anchor="middle"><text x="135" y="300">Origin</text><text x="665" y="300">Destination</text><rect x="262" y="116" width="256" height="58" rx="29" fill="#fff"/><text x="390" y="154">Road closure</text></g></svg>

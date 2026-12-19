@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Haibei Wang</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body id="top">
+  <!-- ChatGPT drafted the page structure and project summaries using the supplied papers and presentation. -->
+  <!-- Claude (Anthropic) reformatted this file, turned the research interests into a list,
+       and added the "About" section, the interest descriptions and the "View project" links. -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <a class="brand" href="index.html">Haibei Wang</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="echo.html">ECHO</a>
+      <a href="antenna.html">Antenna Placement</a>
+    </nav>
+    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio loop preload="none">
+      <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
+           Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
+           Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web.
+           Claude (Anthropic) found this openly licensed track and replaced the earlier AI-generated music. -->
+      <source src="media/gymnopedie-no1.m4a" type="audio/mp4">
+      <source src="media/gymnopedie-no1.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <small>NYU Shanghai · Undergraduate research</small>
+        <h1>Hi, I’m<br>Haibei Wang.</h1>
+        <p>I’m a junior at NYU Shanghai. I study how people move between places and how the shape of a city affects where we put infrastructure.</p>
+        <a class="pill" href="#research">Explore research ↓</a>
+      </div>
+      <img class="portrait" src="images/photo960.jpg" srcset="images/photo1920.jpg 2x" width="960" height="540" alt="Haibei Wang holding a camera on a wooded trail">
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a Data Science student at NYU Shanghai. I am interested in how computational methods can help with real-world geographic problems.</p>
+      <p>Both of my current projects start from a map. One asks how a disaster changes the trips people make between towns. The other asks where a limited number of antennas should go so that they can reach as many buildings as possible.</p>
+    </section>
+
+    <section id="interests">
+      <h2>Research interests</h2>
+      <ul class="interests">
+        <li>
+          <h3>Geospatial computing</h3>
+          <p>Turning maps of buildings, roads and regions into data that algorithms can work with.</p>
+        </li>
+        <li>
+          <h3>Human mobility</h3>
+          <p>Estimating how many people travel between places, especially when an event disrupts normal routines.</p>
+        </li>
+        <li>
+          <h3>Spatial optimization</h3>
+          <p>Choosing locations for infrastructure when the budget is fixed and the city gets in the way.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Selected research</h2>
+      <div class="pair">
+        <article>
+          <img src="images/link.svg" width="800" height="450" alt="A road closure between two towns, shown as a conceptual link rather than a recorded route">
+          <h3><a href="echo.html">ECHO</a></h3>
+          <p>Can flood reports help reconstruct missing trip counts in Valencia?</p>
+          <a class="pill-outline" href="echo.html">View project <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <img src="images/sites1.png" srcset="images/sites2.png 2x" width="976" height="446" alt="Nine maps comparing antenna locations in blue and serviced buildings in red for different antenna budgets and thresholds">
+          <h3><a href="antenna.html">Antenna placement</a></h3>
+          <p>How many buildings can a limited number of antennas reach?</p>
+          <a class="pill-outline" href="antenna.html">View project <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:hw3820@nyu.edu">Email</a>
+    <a href="#top">Back to top ↑</a>
+    <p class="music-credit">Music: “<a href="https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3">Gymnopedie No. 1</a>” by Erik Satie, arranged and performed by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>). Licensed under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons: By Attribution 3.0</a>.</p>
+  </footer>
+</body>
+</html>

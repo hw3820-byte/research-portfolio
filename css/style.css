@@ -1,0 +1,327 @@
+/* ChatGPT drafted the responsive grid, typography and keyboard focus styles. */
+/* Claude (Anthropic) reformatted this file, added font fallbacks and the font format,
+   and added the styles for the interest list, method steps and "View project" links. */
+
+/* Web font */
+@font-face {
+  font-family: Field;
+  src: url("../fonts/DejaVuSerif.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  width: min(90%, 1180px);
+  background: #faf9f3;
+  color: #133c32;
+  font: 16px/1.55 Arial, Helvetica, sans-serif;
+}
+
+/* Flexbox: header, navigation and footer items along one axis */
+header,
+nav,
+footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+
+header,
+footer {
+  padding: 24px 0;
+}
+
+.brand {
+  margin-right: auto;
+  font: 20px Field, Georgia, serif;
+}
+
+footer a[href="#top"] {
+  margin-left: auto;
+}
+
+/* Music credit on its own line under the footer links */
+.music-credit {
+  flex-basis: 100%;
+  max-width: none;
+  margin: 0;
+  font-size: 14px;
+  color: #475b50;
+}
+
+/* Link states: link, visited, hover, active */
+a:link {
+  color: #154a3c;
+}
+
+a:visited {
+  color: #574264;
+}
+
+a:hover,
+a[aria-current] {
+  color: #923d23;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+a:active {
+  color: #742900;
+}
+
+header a {
+  text-decoration: none;
+}
+
+/* Buttons and pill links */
+button,
+.pill:link,
+.pill:visited,
+.pill-outline:link,
+.pill-outline:visited {
+  display: inline-block;
+  font: 600 15px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  border: 1px solid #195444;
+  border-radius: 26px;
+  padding: 13px 17px;
+  color: #164536;
+  background: transparent;
+  text-decoration: none;
+  margin: 3px 0;
+}
+
+button:hover,
+button[aria-pressed="true"],
+.pill:link,
+.pill:visited,
+.pill-outline:hover {
+  background: #154a3c;
+  color: #ffffff;
+}
+
+.pill:hover,
+button:active,
+.pill-outline:active {
+  background: #84391f;
+  color: #ffffff;
+}
+
+[hidden] {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid #ae451f;
+  outline-offset: 4px;
+}
+
+/* Skip link appears only when it receives keyboard focus */
+.skip {
+  position: absolute;
+  top: -100px;
+}
+
+.skip:focus {
+  top: 0;
+  background: #ffffff;
+}
+
+section,
+footer {
+  border-top: 1px solid #b8c4b8;
+}
+
+section {
+  padding: clamp(32px, 5vw, 76px) 0;
+}
+
+/* CSS Grid: two columns on desktop */
+.hero,
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+
+.hero {
+  grid-template-columns: 4fr 5fr;
+}
+
+.pair {
+  align-items: start;
+}
+
+/* Typography: headings and paragraphs */
+small {
+  font: bold 13px Arial, Helvetica, sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #80502e;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font: normal clamp(45px, 5.6vw, 84px)/1.1 Field, Georgia, serif;
+  letter-spacing: -0.045em;
+  margin: 22px 0;
+}
+
+h2 {
+  font-size: clamp(29px, 3vw, 44px);
+  margin: 0 0 22px;
+}
+
+h3 {
+  font-size: 26px;
+}
+
+p {
+  font: normal 18px/1.6 Arial, Helvetica, sans-serif;
+  max-width: 64ch;
+  margin: 14px 0 26px;
+}
+
+strong {
+  display: block;
+  color: #924529;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 15px;
+}
+
+.portrait {
+  aspect-ratio: 1.18;
+  object-fit: cover;
+}
+
+article img {
+  aspect-ratio: 1.8;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.credit,
+figcaption {
+  font-size: 15px;
+  color: #475b50;
+  margin-top: 12px;
+}
+
+/* Research interests and result highlights: three columns on desktop */
+.interests {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.interests li {
+  padding: 22px;
+  border: 1px solid #b8c4b8;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.interests h3 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.interests strong {
+  font-size: clamp(34px, 3.4vw, 48px);
+  margin: 0 0 8px;
+}
+
+.interests p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Numbered method steps: two columns on desktop */
+.steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.steps.figures {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 5vw;
+}
+
+.steps h3 {
+  margin: 16px 0 8px;
+  font-size: 24px;
+}
+
+.steps p {
+  font-size: 17px;
+  margin: 0;
+}
+
+.steps img {
+  background: #ffffff;
+  border: 1px solid #b8c4b8;
+}
+
+/* Mobile: one column */
+@media (max-width: 800px) {
+  .hero,
+  .pair,
+  .interests,
+  .steps,
+  .steps.figures {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  header {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  button {
+    padding: 12px;
+  }
+
+  .portrait {
+    aspect-ratio: 1.5;
+  }
+
+  p {
+    font-size: 17px;
+  }
+}

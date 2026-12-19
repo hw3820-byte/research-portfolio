@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECHO | Haibei Wang</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body id="top">
+  <!-- ChatGPT drafted the page structure and project summaries using the supplied papers and presentation. -->
+  <!-- Claude (Anthropic) reformatted this file and added the "Why it matters" section,
+       the three method steps and the data list. The research results were not changed. -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <a class="brand" href="index.html">Haibei Wang</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="echo.html" aria-current="page">ECHO</a>
+      <a href="antenna.html">Antenna Placement</a>
+    </nav>
+    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio loop preload="none">
+      <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
+           Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
+           Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web.
+           Claude (Anthropic) found this openly licensed track and replaced the earlier AI-generated music. -->
+      <source src="media/gymnopedie-no1.m4a" type="audio/mp4">
+      <source src="media/gymnopedie-no1.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </header>
+
+  <main id="main">
+    <section>
+      <small>Research / 01</small>
+      <h1>ECHO</h1>
+      <p>Event-Conditioned Human Mobility Origin–Destination Flow Inference</p>
+      <p class="credit">Haibei Wang, Zhe Wang, Jing Tang, Sizhe Xu and Zhaonan Wang</p>
+      <nav aria-label="On this page">
+        <a href="#context">Context ↓</a>
+        <a href="#problem">Question ↓</a>
+        <a href="#method">Method ↓</a>
+        <a href="#results">Results ↓</a>
+      </nav>
+    </section>
+
+    <section id="context">
+      <h2>Why it matters</h2>
+      <p>At the end of October 2024, extreme rainfall caused severe flooding in the province of Valencia, Spain. Roads, bridges and rail lines were damaged, and the trips people usually made between towns changed suddenly.</p>
+      <p>Emergency planners need to know where people are still traveling, but trip records during a disaster are often incomplete. Models trained on ordinary days do not know that a road has closed, so their estimates can be far from what actually happened.</p>
+    </section>
+
+    <section class="hero">
+      <div>
+        <h2 id="problem">Research question</h2>
+        <p>During the October 2024 floods in Valencia, Spain, how could we estimate trips between regions when only some counts were observed?</p>
+        <h2 id="method">Method</h2>
+        <p>We combine population snapshots and partial trip counts with information from disaster reports. A closure between two towns can affect travel even when both towns stay dry.</p>
+      </div>
+      <figure>
+        <img src="images/link.svg" width="800" height="450" alt="A road closure between two towns, shown as a conceptual link rather than a recorded route">
+        <figcaption>Conceptual illustration based on our ECHO presentation, slide 2. The dashed line represents a connection between regions.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="steps-heading">
+      <h2 id="steps-heading">How ECHO works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Collect</h3>
+          <p>Gather population snapshots, the trip counts that were observed, and reports that describe what happened during the floods.</p>
+        </li>
+        <li>
+          <h3>Link</h3>
+          <p>Connect each reported event, such as a closed road, to the pairs of regions whose trips it could affect, not only to the places that flooded.</p>
+        </li>
+        <li>
+          <h3>Infer</h3>
+          <p>Estimate the missing trip counts with and without the event information, then compare both versions on trips held out for testing.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <div class="pair">
+        <div>
+          <strong>7.2%</strong>
+          <p>Adding event information reduced root mean squared error on raw trip counts by 7.2% compared with the same gradient-boosted model without event information.</p>
+        </div>
+        <div>
+          <h3>What does the result mean?</h3>
+          <p>We compared two versions of the same model on trips held out for testing. The version that used disaster reports came closer to the observed trip counts overall.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:hw3820@nyu.edu">Email</a>
+    <a href="#top">Back to top ↑</a>
+    <p class="music-credit">Music: “<a href="https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3">Gymnopedie No. 1</a>” by Erik Satie, arranged and performed by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>). Licensed under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons: By Attribution 3.0</a>.</p>
+  </footer>
+</body>
+</html>

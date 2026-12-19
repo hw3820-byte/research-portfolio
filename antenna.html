@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antenna Placement | Haibei Wang</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body id="top">
+  <!-- ChatGPT drafted the page structure and project summaries using the supplied papers and presentation. -->
+  <!-- Claude (Anthropic) reformatted this file and added the four method steps with figures
+       and the "Across all nine tasks" results. That text and those figures come from my
+       earlier Website Layout / Responsive Design assignment about the same project. -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <a class="brand" href="index.html">Haibei Wang</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="echo.html">ECHO</a>
+      <a href="antenna.html" aria-current="page">Antenna Placement</a>
+    </nav>
+    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio loop preload="none">
+      <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
+           Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
+           Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web.
+           Claude (Anthropic) found this openly licensed track and replaced the earlier AI-generated music. -->
+      <source src="media/gymnopedie-no1.m4a" type="audio/mp4">
+      <source src="media/gymnopedie-no1.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </header>
+
+  <main id="main">
+    <section>
+      <small>Research / 02</small>
+      <h1>Antenna Placement</h1>
+      <p>A Potential-Function-Based Approach to Antenna Placement Problem</p>
+      <p class="credit">Zhe Wang, Haibei Wang, Sizhe Xu and Zhaonan Wang</p>
+      <nav aria-label="On this page">
+        <a href="#problem">Question ↓</a>
+        <a href="#method">Method ↓</a>
+        <a href="#results">Results ↓</a>
+      </nav>
+    </section>
+
+    <section class="hero">
+      <div>
+        <h2 id="problem">Research question</h2>
+        <p>Buildings can block a signal. Given a fixed number of antennas, which sites let us serve the most buildings?</p>
+        <p>A building counts as served when enough of its outline, a share called the threshold, can be seen by at least one antenna. In a city of 50,000 buildings, checking every possible placement is impossible, so a good approximate method is needed.</p>
+      </div>
+      <figure>
+        <img src="images/sites1.png" srcset="images/sites2.png 2x" width="976" height="446" alt="Nine maps comparing antenna locations in blue and serviced buildings in red for different antenna budgets and thresholds">
+        <figcaption>Figure 2 from our antenna placement paper. Blue dots mark antennas. Red marks indicate serviced buildings. <a href="images/sites2.png">View full map</a></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <p>We generate possible sites and check which buildings are visible from each one. A greedy algorithm chooses sites, then we refine the selection by removing or swapping antennas.</p>
+      <ol class="steps figures">
+        <li>
+          <img src="images/candidate-generation.png" srcset="images/candidate-generation-2x.png 2x" width="560" height="248" alt="A building outline with red dots on its corners, blue dots at edge midpoints, and green dots along long edges">
+          <h3>1. Choose candidate points</h3>
+          <p>An antenna could go anywhere on a wall, so we first limit the choices to building corners, edge midpoints, and evenly spaced points on long edges.</p>
+        </li>
+        <li>
+          <img src="images/visibility-cache.png" srcset="images/visibility-cache-2x.png 2x" width="560" height="235" alt="Sight lines from a candidate point to a second building, with the visible parts of its outline marked in green">
+          <h3>2. Save what each point can see</h3>
+          <p>For every candidate, we compute once which parts of nearby buildings are visible and store them as intervals. Later steps reuse this result instead of tracing sight lines again.</p>
+        </li>
+        <li>
+          <img src="images/greedy-selection.png" srcset="images/greedy-selection-2x.png 2x" width="560" height="312" alt="A curve showing a building's score rising steeply as its coverage approaches the threshold, then staying flat once served">
+          <h3>3. Pick antennas one by one</h3>
+          <p>At each step we add the candidate that raises a “potential” score the most. The score rewards buildings that are close to being served, not only those already served, so the method plans ahead.</p>
+        </li>
+        <li>
+          <img src="images/swap-postprocessing.png" srcset="images/swap-postprocessing-2x.png 2x" width="560" height="295" alt="An H-shaped building before and after two antennas on its outline are swapped">
+          <h3>4. Improve by swapping</h3>
+          <p>Finally, we remove a few weak antennas and refill the gaps, keeping any swap that serves more buildings.</p>
+        </li>
+      </ol>
+      <p class="credit">Figures from our antenna placement paper.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <div class="pair">
+        <div>
+          <strong>+8</strong>
+          <p>In one test with nine antennas and a threshold of 0.32, the initial selection served 1,395 buildings. The final selection served 1,403, an increase of eight with the same budget.</p>
+        </div>
+        <div>
+          <h3>Compare selection stages</h3>
+          <div class="stage-buttons" role="group" aria-label="Selection stage">
+            <button type="button" data-count="1,395" aria-pressed="true">Greedy</button>
+            <button type="button" data-count="1,400" aria-pressed="false">Over-selection</button>
+            <button type="button" data-count="1,403" aria-pressed="false">Final</button>
+          </div>
+          <p id="count" aria-live="polite">1,395 buildings served</p>
+          <p class="credit">Table 1 · The intermediate stage allows extra antennas.</p>
+        </div>
+      </div>
+
+      <h3>Across all nine tasks</h3>
+      <ul class="interests">
+        <li>
+          <strong>42,918</strong>
+          <p>buildings served in total on the final dataset of 50,000 buildings. Greedy selection alone served 41,779, and the swapping step added most of the rest.</p>
+        </li>
+        <li>
+          <strong>7 of 9</strong>
+          <p>tasks won by our potential score when we compared it with two simpler scores.</p>
+        </li>
+        <li>
+          <strong>108.5%</strong>
+          <p>more buildings served on the hardest task than the average of the other two scores.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:hw3820@nyu.edu">Email</a>
+    <a href="#top">Back to top ↑</a>
+    <p class="music-credit">Music: “<a href="https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3">Gymnopedie No. 1</a>” by Erik Satie, arranged and performed by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>). Licensed under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons: By Attribution 3.0</a>.</p>
+  </footer>
+</body>
+</html>
