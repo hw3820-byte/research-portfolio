@@ -156,8 +156,7 @@ section {
 }
 
 /* Typography: headings and paragraphs */
-/* ChatGPT assisted with the initial responsive grid and typography.
-   Review: retain the label styling and avoid extra borders on ECHO's inner sections. */
+/* ChatGPT: style the page label and remove extra borders on ECHO's inner sections. */
 .topic-grid section {
   border: 0;
   padding: 0;
