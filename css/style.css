@@ -1,7 +1,3 @@
-/* ChatGPT drafted the responsive grid, typography and keyboard focus styles. */
-/* Claude (Anthropic) reformatted this file, added font fallbacks and the font format,
-   and added the styles for the interest list, method steps and "View project" links. */
-
 /* Web font */
 @font-face {
   font-family: Field;
