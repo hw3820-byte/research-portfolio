@@ -8,6 +8,8 @@
   <script defer src="js/main.js"></script>
 </head>
 <body id="top">
+  <!-- AI disclosure: ChatGPT drafted the initial portfolio layout and research summaries.
+       The comments below identify changes from the subsequent accessibility review. -->
   <a class="skip" href="#main">Skip to content</a>
 
   <header>
@@ -17,8 +19,9 @@
       <a href="echo.html">ECHO</a>
       <a href="antenna.html" aria-current="page">Antenna Placement</a>
     </nav>
-    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
-    <audio loop preload="none">
+    <!-- ChatGPT: associate the custom play/pause button with its audio element. -->
+    <button type="button" id="music" aria-controls="background-music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio id="background-music" loop preload="none">
       <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
            Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
            Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web. -->
@@ -30,7 +33,8 @@
 
   <main id="main">
     <section>
-      <small>Research / 02</small>
+      <!-- ChatGPT: use a styled paragraph for the introductory label. -->
+      <p class="page-label">Research / 02</p>
       <h1>Antenna Placement</h1>
       <p>A Potential-Function-Based Approach to Antenna Placement Problem</p>
       <p class="credit">Zhe Wang, Herbein Wang, Sizhe Xu and Zhaonan Wang</p>

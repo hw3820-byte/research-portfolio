@@ -8,6 +8,8 @@
   <script defer src="js/main.js"></script>
 </head>
 <body id="top">
+  <!-- AI disclosure: ChatGPT drafted the initial portfolio layout and research summaries.
+       The comments below identify changes from the subsequent accessibility review. -->
   <a class="skip" href="#main">Skip to content</a>
 
   <header>
@@ -17,8 +19,9 @@
       <a href="echo.html" aria-current="page">ECHO</a>
       <a href="antenna.html">Antenna Placement</a>
     </nav>
-    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
-    <audio loop preload="none">
+    <!-- ChatGPT: associate the custom play/pause button with its audio element. -->
+    <button type="button" id="music" aria-controls="background-music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio id="background-music" loop preload="none">
       <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
            Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
            Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web. -->
@@ -30,7 +33,8 @@
 
   <main id="main">
     <section>
-      <small>Research / 01</small>
+      <!-- ChatGPT: use a styled paragraph for the introductory label. -->
+      <p class="page-label">Research / 01</p>
       <h1>ECHO</h1>
       <p>Event-Conditioned Human Mobility Origin–Destination Flow Inference</p>
       <p class="credit">Herbein Wang, Zhe Wang, Jing Tang, Sizhe Xu and Zhaonan Wang</p>
@@ -48,12 +52,17 @@
       <p>Emergency planners need to know where people are still traveling, but trip records during a disaster are often incomplete. Models trained on ordinary days do not know that a road has closed, so their estimates can be far from what actually happened.</p>
     </section>
 
-    <section class="hero">
+    <!-- ChatGPT: keep the two-column layout and give each topic a named section. -->
+    <section class="hero topic-grid">
       <div>
-        <h2 id="problem">Research question</h2>
-        <p>During the October 2024 floods in Valencia, Spain, how could we estimate trips between regions when only some counts were observed?</p>
-        <h2 id="method">Method</h2>
-        <p>We combine population snapshots and partial trip counts with information from disaster reports. A closure between two towns can affect travel even when both towns stay dry.</p>
+        <section aria-labelledby="problem">
+          <h2 id="problem">Research question</h2>
+          <p>During the October 2024 floods in Valencia, Spain, how could we estimate trips between regions when only some counts were observed?</p>
+        </section>
+        <section aria-labelledby="method">
+          <h2 id="method">Method</h2>
+          <p>We combine population snapshots and partial trip counts with information from disaster reports. A closure between two towns can affect travel even when both towns stay dry.</p>
+        </section>
       </div>
       <figure>
         <img src="images/link.svg" width="800" height="450" alt="A road closure between two towns, shown as a conceptual link rather than a recorded route">

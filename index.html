@@ -8,6 +8,8 @@
   <script defer src="js/main.js"></script>
 </head>
 <body id="top">
+  <!-- AI disclosure: ChatGPT drafted the initial portfolio layout and research summaries.
+       The comments below identify changes from the subsequent accessibility review. -->
   <a class="skip" href="#main">Skip to content</a>
 
   <header>
@@ -17,8 +19,9 @@
       <a href="echo.html">ECHO</a>
       <a href="antenna.html">Antenna Placement</a>
     </nav>
-    <button type="button" id="music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
-    <audio loop preload="none">
+    <!-- ChatGPT: associate the custom play/pause button with its audio element. -->
+    <button type="button" id="music" aria-controls="background-music"><span aria-hidden="true">♫</span> <span id="label">Play music</span></button>
+    <audio id="background-music" loop preload="none">
       <!-- Music: "Gymnopedie No. 1" by Kevin MacLeod (incompetech.com), composed by Erik Satie.
            Licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0).
            Downloaded from Wikimedia Commons; the .m4a copy is the same recording compressed for the web. -->
@@ -31,7 +34,8 @@
   <main id="main">
     <section class="hero">
       <div>
-        <small>NYU Shanghai · Undergraduate research</small>
+        <!-- ChatGPT: use a styled paragraph for the introductory label. -->
+        <p class="page-label">NYU Shanghai · Undergraduate research</p>
         <h1>Hi, I’m<br>Herbein Wang.</h1>
         <p>I’m a junior at NYU Shanghai. I study how people move between places and how the shape of a city affects where we put infrastructure.</p>
         <a class="pill" href="#research">Explore research ↓</a>
@@ -70,13 +74,15 @@
           <img src="images/link.svg" width="800" height="450" alt="A road closure between two towns, shown as a conceptual link rather than a recorded route">
           <h3><a href="echo.html">ECHO</a></h3>
           <p>Can flood reports help reconstruct missing trip counts in Valencia?</p>
-          <a class="pill-outline" href="echo.html">View project <span aria-hidden="true">→</span></a>
+          <!-- ChatGPT: distinguish the project links for screen reader users. -->
+          <a class="pill-outline" href="echo.html" aria-label="View project: ECHO">View project <span aria-hidden="true">→</span></a>
         </article>
         <article>
           <img src="images/sites1.png" srcset="images/sites2.png 2x" width="976" height="446" alt="Nine maps comparing antenna locations in blue and serviced buildings in red for different antenna budgets and thresholds">
           <h3><a href="antenna.html">Antenna placement</a></h3>
           <p>How many buildings can a limited number of antennas reach?</p>
-          <a class="pill-outline" href="antenna.html">View project <span aria-hidden="true">→</span></a>
+          <!-- ChatGPT: distinguish the project links for screen reader users. -->
+          <a class="pill-outline" href="antenna.html" aria-label="View project: antenna placement">View project <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>

@@ -156,7 +156,15 @@ section {
 }
 
 /* Typography: headings and paragraphs */
-small {
+/* ChatGPT assisted with the initial responsive grid and typography.
+   Review: retain the label styling and avoid extra borders on ECHO's inner sections. */
+.topic-grid section {
+  border: 0;
+  padding: 0;
+}
+
+.page-label {
+  margin: 0;
   font: bold 13px Arial, Helvetica, sans-serif;
   letter-spacing: 1.4px;
   text-transform: uppercase;

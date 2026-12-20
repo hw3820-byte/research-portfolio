@@ -1,3 +1,4 @@
+// ChatGPT assisted with the original play/pause controls and stage comparison.
 // The music only plays on request. The track is "Gymnopedie No. 1" by Kevin MacLeod
 // (incompetech.com), CC BY 3.0; the credit is shown in the footer of every page.
 
